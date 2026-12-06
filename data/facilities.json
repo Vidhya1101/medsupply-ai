@@ -1,0 +1,111 @@
+{
+  "facilities": [
+    {
+      "facility_id": "FAC-A",
+      "facility_name": "City General Hospital",
+      "short_name": "Facility A",
+      "tier": "Tertiary Hub & ICU",
+      "beds": 480,
+      "x": 22,
+      "y": 30,
+      "cold_chain_capable": true,
+      "cce": {
+        "unit_id": "CCE-A-ILR01",
+        "model": "Vestfrost VLS 400A AC (WHO PQS E003/045)",
+        "target_range_c": "2.0 - 8.0",
+        "current_volume_liters": 320,
+        "required_5yr_volume_liters": 310,
+        "backup_power": "Dual DG + 48h Holdover",
+        "status": "Optimal"
+      }
+    },
+    {
+      "facility_id": "FAC-B",
+      "facility_name": "Metro Care Medical Center",
+      "short_name": "Facility B",
+      "tier": "Regional Surgical Center",
+      "beds": 340,
+      "x": 54,
+      "y": 22,
+      "cold_chain_capable": true,
+      "cce": {
+        "unit_id": "CCE-B-ILR02",
+        "model": "Haier HBC-260 Medical ILR (WHO PQS E003/082)",
+        "target_range_c": "2.0 - 8.0",
+        "current_volume_liters": 260,
+        "required_5yr_volume_liters": 240,
+        "backup_power": "DG + UPS",
+        "status": "Optimal"
+      }
+    },
+    {
+      "facility_id": "FAC-C",
+      "facility_name": "Community Health Hub",
+      "short_name": "Facility C",
+      "tier": "Urban Urgent Care",
+      "beds": 190,
+      "x": 36,
+      "y": 62,
+      "cold_chain_capable": true,
+      "cce": {
+        "unit_id": "CCE-C-ILR03",
+        "model": "Dometic TCW 3000 AC (WHO PQS E003/039)",
+        "target_range_c": "2.0 - 8.0",
+        "current_volume_liters": 150,
+        "required_5yr_volume_liters": 195,
+        "backup_power": "Grid + 24h Holdover",
+        "status": "Capacity Gap (-45L)"
+      }
+    },
+    {
+      "facility_id": "FAC-D",
+      "facility_name": "District Trauma Wing",
+      "short_name": "Facility D",
+      "tier": "Level-1 Trauma Center",
+      "beds": 260,
+      "x": 68,
+      "y": 54,
+      "cold_chain_capable": true,
+      "cce": {
+        "unit_id": "CCE-D-ILR04",
+        "model": "B Medical TCW 2000 SDD (WHO PQS E003/061)",
+        "target_range_c": "2.0 - 8.0",
+        "current_volume_liters": 210,
+        "required_5yr_volume_liters": 205,
+        "backup_power": "Solar Direct Drive + DG",
+        "status": "Optimal"
+      }
+    },
+    {
+      "facility_id": "FAC-E",
+      "facility_name": "Rural Primary Health Clinic",
+      "short_name": "Facility E",
+      "tier": "Rural Outreach Clinic",
+      "beds": 85,
+      "x": 86,
+      "y": 80,
+      "cold_chain_capable": true,
+      "cce": {
+        "unit_id": "CCE-E-SDD05",
+        "model": "Sure Chill BLF 100 SDD (WHO PQS E003/052)",
+        "target_range_c": "2.0 - 8.0",
+        "current_volume_liters": 65,
+        "required_5yr_volume_liters": 115,
+        "backup_power": "Solar Direct Drive (72h Ice Bank)",
+        "status": "Critical GAPS Deficit (-50L)"
+      }
+    }
+  ],
+  "routes": [
+    { "from": "FAC-A", "to": "FAC-B", "distance_km": 14, "transit_mins": 28, "transit_days": 1.0, "cold_chain_route": true },
+    { "from": "FAC-A", "to": "FAC-C", "distance_km": 9,  "transit_mins": 18, "transit_days": 0.5, "cold_chain_route": true },
+    { "from": "FAC-A", "to": "FAC-D", "distance_km": 18, "transit_mins": 34, "transit_days": 1.0, "cold_chain_route": true },
+    { "from": "FAC-A", "to": "FAC-E", "distance_km": 46, "transit_mins": 72, "transit_days": 1.5, "cold_chain_route": true },
+    { "from": "FAC-B", "to": "FAC-C", "distance_km": 11, "transit_mins": 22, "transit_days": 0.5, "cold_chain_route": true },
+    { "from": "FAC-B", "to": "FAC-D", "distance_km": 21, "transit_mins": 38, "transit_days": 1.0, "cold_chain_route": true },
+    { "from": "FAC-B", "to": "FAC-E", "distance_km": 52, "transit_mins": 82, "transit_days": 1.5, "cold_chain_route": true },
+    { "from": "FAC-C", "to": "FAC-D", "distance_km": 16, "transit_mins": 30, "transit_days": 1.0, "cold_chain_route": true },
+    { "from": "FAC-C", "to": "FAC-E", "distance_km": 38, "transit_mins": 60, "transit_days": 1.5, "cold_chain_route": true },
+    { "from": "FAC-D", "to": "FAC-E", "distance_km": 42, "transit_mins": 66, "transit_days": 1.5, "cold_chain_route": true }
+  ]
+}

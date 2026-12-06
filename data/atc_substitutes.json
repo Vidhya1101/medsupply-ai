@@ -1,0 +1,69 @@
+{
+  "substitutions": [
+    {
+      "primary_atc": "J01DD04",
+      "primary_medicine_id": "MED-02",
+      "primary_name": "Ceftriaxone 1g IV",
+      "atc_level4_group": "J01DD — Third-generation cephalosporins",
+      "substitute_atc": "J01DD01",
+      "substitute_medicine_id": "MED-14",
+      "substitute_name": "Cefotaxime 1g IV",
+      "ddd_primary": "2 g (parenteral)",
+      "ddd_substitute": "4 g (parenteral)",
+      "conversion_note": "1:1.5–2.0 daily vial adjustment (Cefotaxime 1g q8h vs Ceftriaxone 1-2g q24h); avoid Ceftriaxone co-administration with calcium-containing IV fluids in neonates.",
+      "safety_banner": "Pharmacist / Clinician Verification Required"
+    },
+    {
+      "primary_atc": "J01DD01",
+      "primary_medicine_id": "MED-14",
+      "primary_name": "Cefotaxime 1g IV",
+      "atc_level4_group": "J01DD — Third-generation cephalosporins",
+      "substitute_atc": "J01DD04",
+      "substitute_medicine_id": "MED-02",
+      "substitute_name": "Ceftriaxone 1g IV",
+      "ddd_primary": "4 g (parenteral)",
+      "ddd_substitute": "2 g (parenteral)",
+      "conversion_note": "Once-daily Ceftriaxone 1-2g IV covers equivalent Gram-negative/pneumococcal spectrum except neonatal hyperbilirubinemia or Ca2+ Y-site infusions.",
+      "safety_banner": "Pharmacist / Clinician Verification Required"
+    },
+    {
+      "primary_atc": "B01AB01",
+      "primary_medicine_id": "MED-06",
+      "primary_name": "Heparin 5000 IU",
+      "atc_level4_group": "B01AB — Heparin group anticoagulants",
+      "substitute_atc": "B01AB05",
+      "substitute_medicine_id": "MED-08",
+      "substitute_name": "Enoxaparin",
+      "ddd_primary": "10 TU (10,000 IU)",
+      "ddd_substitute": "2 TU (20 mg)",
+      "conversion_note": "LMWH weight-adjusted dosing (1 mg/kg SC q12h or 40 mg OD prophylaxis); verify CrCl >= 30 mL/min and note reduced protamine reversibility.",
+      "safety_banner": "Pharmacist / Clinician Verification Required"
+    },
+    {
+      "primary_atc": "B01AB05",
+      "primary_medicine_id": "MED-08",
+      "primary_name": "Enoxaparin",
+      "atc_level4_group": "B01AB — Heparin group anticoagulants",
+      "substitute_atc": "B01AB01",
+      "substitute_medicine_id": "MED-06",
+      "substitute_name": "Heparin 5000 IU",
+      "ddd_primary": "2 TU (20 mg)",
+      "ddd_substitute": "10 TU (10,000 IU)",
+      "conversion_note": "Switch to UFH 5000 IU SC q8-12h for VTE prophylaxis or titrated IV infusion with 6-hour aPTT monitoring.",
+      "safety_banner": "Pharmacist / Clinician Verification Required"
+    },
+    {
+      "primary_atc": "J01CA04",
+      "primary_medicine_id": "MED-04",
+      "primary_name": "Amoxicillin 500mg",
+      "atc_level4_group": "J01C/J01F — Community respiratory oral antibacterials",
+      "substitute_atc": "J01FA10",
+      "substitute_medicine_id": "MED-11",
+      "substitute_name": "Azithromycin 500mg",
+      "ddd_primary": "1.5 g (oral)",
+      "ddd_substitute": "0.3 g (oral)",
+      "conversion_note": "Macrolide step-in (500 mg Day 1, 250 mg Days 2-5) for atypical/penicillin-intolerant respiratory coverage; verify QTc risk.",
+      "safety_banner": "Pharmacist / Clinician Verification Required"
+    }
+  ]
+}

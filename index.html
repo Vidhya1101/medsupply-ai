@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <title>Project MedSupply v2.0 — Clinical Supply Intelligence</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = { darkMode: 'class' };
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#050507] text-gray-100 min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+  <!-- Mobile Header Bar -->
+  <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-[#0b0b0f] border-b border-[#1e2028] sticky top-0 z-40">
+    <div class="flex items-center gap-2.5">
+      <img src="icon.svg" alt="MedSupply" class="w-7 h-7" />
+      <div>
+        <div class="text-sm font-semibold text-white">Project MedSupply</div>
+        <div class="text-[11px] text-gray-400">Clinical Supply Intelligence v2.0</div>
+      </div>
+    </div>
+    <button id="mobileMenuBtn" class="px-2.5 py-1.5 rounded-md border border-[#1e2028] text-gray-300 text-xs">Menu</button>
+  </header>
+
+  <!-- Left Navigation Sidebar -->
+  <aside id="sidebar" class="hidden lg:flex flex-col w-64 shrink-0 bg-[#0b0b0f] border-r border-[#1e2028] lg:sticky lg:top-0 lg:h-screen z-30">
+    <div class="px-5 py-4 border-b border-[#1e2028]">
+      <div class="flex items-center gap-3">
+        <img src="icon.svg" alt="MedSupply" class="w-9 h-9 shrink-0" />
+        <div>
+          <h1 class="text-sm font-bold tracking-tight text-white">Project MedSupply</h1>
+          <p class="text-[11px] text-gray-400">Clinical Command v2.0</p>
+        </div>
+      </div>
+      <div class="mt-3 flex items-center justify-between px-2.5 py-1.5 rounded-md bg-[#050507] border border-[#1e2028]">
+        <span class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-live"></span>
+          5-Facility Mesh
+        </span>
+        <span id="pwaStatusPill" class="text-[10px] font-mono-num text-blue-400">PWA Ready</span>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-3 py-3 space-y-1 overflow-y-auto" aria-label="Main Navigation">
+      <button class="nav-item active" data-view="dashboard">
+        <svg class="nav-icon w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" /></svg>
+        <span data-i18n="nav_dashboard">Command Dashboard</span>
+      </button>
+
+      <button class="nav-item" data-view="inventory">
+        <svg class="nav-icon w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+        <span class="flex-1" data-i18n="nav_inventory">Inventory &amp; Expiry</span>
+        <span id="navExpiryBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">0</span>
+      </button>
+
+      <button class="nav-item" data-view="redistribution">
+        <svg class="nav-icon w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+        <span class="flex-1" data-i18n="nav_redistribution">FEFO Redistribution</span>
+        <span id="navTransferBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">0</span>
+      </button>
+
+      <button class="nav-item" data-view="procurement">
+        <svg class="nav-icon w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        <span class="flex-1" data-i18n="nav_procurement">Procurement &amp; ABC-VED</span>
+        <span id="navPoBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-red-500/15 text-red-300 border border-red-500/30">0</span>
+      </button>
+
+      <button class="nav-item" data-view="coldchain">
+        <svg class="nav-icon w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-3 3m3-3l3 3M5 8l14 8M5 16l14-8" /></svg>
+        <span class="flex-1" data-i18n="nav_coldchain">Cold-Chain &amp; ATC</span>
+        <span id="navAtcBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-red-500/15 text-red-300 border border-red-500/30">0</span>
+      </button>
+
+      <button class="nav-item" data-view="simulator">
+        <svg class="nav-icon w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
+        <span data-i18n="nav_simulator">Simulator, GS1 &amp; PWA</span>
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-[#1e2028] space-y-2 text-xs">
+      <div class="p-2.5 rounded-lg bg-[#050507] border border-[#1e2028] space-y-1">
+        <div class="flex justify-between text-gray-400">
+          <span>WebAuthn Hardware</span>
+          <span id="sidebarBiometricCap" class="font-mono-num text-blue-400">Checking...</span>
+        </div>
+        <div class="flex justify-between text-gray-400">
+          <span>Audit Chain Entries</span>
+          <span id="sidebarAuditCount" class="font-mono-num text-emerald-400">0</span>
+        </div>
+        <div class="flex justify-between text-gray-400">
+          <span>Offline Queue</span>
+          <span id="sidebarOfflineCount" class="font-mono-num text-amber-300">0</span>
+        </div>
+      </div>
+      <button id="sidebarResetBtn" class="w-full py-2 px-3 rounded-lg border border-[#1e2028] hover:border-gray-600 text-gray-300 hover:text-white text-xs font-medium transition-colors">
+        Reset Demo Baseline
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Command Header + Multilingual Voice Bar -->
+    <header class="px-5 lg:px-8 py-3.5 border-b border-[#1e2028] bg-[#0b0b0f]/85 backdrop-blur-sm sticky top-0 z-20 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 id="viewTitle" class="text-lg font-semibold tracking-tight text-white">Command Dashboard</h2>
+            <span id="simulationActivePill" class="hidden badge badge-ai">What-If Active</span>
+            <span id="offlineBannerPill" class="hidden badge badge-warning">Offline Clinic Mode (IndexedDB)</span>
+          </div>
+          <p id="viewSubtitle" class="text-xs text-gray-400 mt-0.5">ABC-VED clinical intelligence, constrained FEFO batch rescue &amp; cold-chain command</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Language Switcher Pills -->
+          <div class="inline-flex rounded-lg bg-[#050507] border border-[#1e2028] p-0.5 text-[11px]" id="langPills">
+            <button class="lang-pill px-2 py-1 rounded bg-blue-600 text-white font-semibold" data-lang="en-IN">EN</button>
+            <button class="lang-pill px-2 py-1 rounded text-gray-400 hover:text-white" data-lang="hi-IN">HI</button>
+            <button class="lang-pill px-2 py-1 rounded text-gray-400 hover:text-white" data-lang="te-IN">TE</button>
+            <button class="lang-pill px-2 py-1 rounded text-gray-400 hover:text-white" data-lang="ta-IN">TA</button>
+            <button class="lang-pill px-2 py-1 rounded text-gray-400 hover:text-white" data-lang="es-ES">ES</button>
+          </div>
+
+          <button id="toggleOfflineSimBtn" class="px-2.5 py-1.5 rounded-lg bg-[#050507] border border-[#1e2028] hover:border-amber-500/50 text-xs text-gray-200">
+            Simulate Offline Mode
+          </button>
+
+          <button id="quickExportSnapshotBtn" class="px-2.5 py-1.5 rounded-lg bg-[#050507] border border-[#1e2028] hover:border-blue-500/50 text-xs text-gray-200">
+            Export JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Multilingual Voice & Text Command Bar -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex-1 min-w-[260px] flex items-center bg-[#050507] border border-[#1e2028] rounded-lg px-3 py-1.5 gap-2">
+          <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30" id="detectedLangBadge">en-IN</span>
+          <input id="voiceTextInput" type="text" class="flex-1 bg-transparent text-xs text-gray-100 placeholder-gray-500 focus:outline-none" placeholder='Ask in EN / HI / TE / TA / ES (e.g., "insulin stock at Facility A", "कितना इंसुलिन बचा है", "cuánta insulina queda")...' />
+          <button id="voiceRunTextBtn" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold">Ask AI</button>
+        </div>
+        <button id="voiceMicBtn" class="px-3 py-1.5 rounded-lg bg-[#050507] border border-[#1e2028] hover:border-emerald-500/50 text-xs text-emerald-300 font-medium flex items-center gap-1.5">
+          <span>Mic Speak</span>
+        </button>
+        <div id="voiceAnswerBox" class="hidden w-full px-3 py-2 rounded-lg bg-blue-500/10 border border-blue-500/30 text-xs text-blue-200 flex items-center justify-between gap-2">
+          <span id="voiceAnswerText"></span>
+          <button id="voiceSpeakAgainBtn" class="text-[11px] text-blue-300 underline shrink-0">Read Aloud</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="flex-1 p-5 lg:p-8 space-y-6 max-w-[1600px] w-full mx-auto">
+
+      <!-- VIEW 1: COMMAND DASHBOARD -->
+      <section id="view-dashboard" class="view-section space-y-5">
+        <div id="dashboardKpis" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+        <div id="ghscPsmBar" class="cmd-panel p-4 grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs"></div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <div class="xl:col-span-7 cmd-panel p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">14-Day Predictive Depletion Forecast</h3>
+                <p class="text-xs text-gray-400">Chart.js + Native HTML5 Canvas fallback (dashed line = 0 stockout floor)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="forecastModeSelect" class="bg-[#050507] border border-[#1e2028] rounded-lg px-2 py-1.5 text-xs text-blue-300">
+                  <option value="sba">Croston-SBA</option>
+                  <option value="tsb">TSB Obsolescence</option>
+                </select>
+                <select id="chartMedicineSelect" class="bg-[#050507] border border-[#1e2028] rounded-lg px-2.5 py-1.5 text-xs text-gray-100"></select>
+              </div>
+            </div>
+            <div class="relative h-[290px] w-full">
+              <canvas id="stockoutForecastChart"></canvas>
+            </div>
+            <div id="chartCalloutBar" class="mt-3 pt-3 border-t border-[#1e2028] flex flex-wrap gap-3 text-xs text-gray-400"></div>
+          </div>
+
+          <div class="xl:col-span-5 cmd-panel p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-semibold text-white">Facility Network Topology</h3>
+                <p class="text-xs text-gray-400">Live status nodes &amp; FEFO transfer corridors</p>
+              </div>
+              <div class="inline-flex rounded-lg bg-[#050507] border border-[#1e2028] p-0.5 text-xs">
+                <button id="toggleMapBtn" class="px-2.5 py-1 rounded-md bg-blue-500/20 text-blue-300 font-medium">Map</button>
+                <button id="toggleMatrixBtn" class="px-2.5 py-1 rounded-md text-gray-400 hover:text-white">Matrix</button>
+              </div>
+            </div>
+            <div id="networkMapContainer" class="relative flex-1 min-h-[280px] rounded-lg bg-[#050507] border border-[#1e2028] topo-grid overflow-hidden">
+              <svg id="networkTopologySvg" viewBox="0 0 100 100" class="w-full h-full min-h-[280px]" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+            <div id="networkMatrixContainer" class="hidden flex-1 overflow-x-auto rounded-lg bg-[#050507] border border-[#1e2028] p-3"></div>
+          </div>
+        </div>
+
+        <div class="cmd-panel p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-sm font-semibold text-white">Explainable AI (XAI) Counterfactual Decision Feed</h3>
+              <p class="text-xs text-gray-400">Side-by-side "Without Action vs. With AI Transfer" counterfactuals</p>
+            </div>
+            <button data-jump-view="redistribution" class="text-xs text-blue-400 hover:text-blue-300 font-medium">Open FEFO Redistribution &amp; Liveness →</button>
+          </div>
+          <div id="aiActionFeed" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: INVENTORY, EXPIRY & BATCH RECALL SHIELD -->
+      <section id="view-inventory" class="view-section hidden space-y-5">
+        <!-- Batch Recall Shield Bar -->
+        <div class="cmd-panel p-4 border-red-500/30 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xs font-semibold text-red-300 uppercase tracking-wider">1-Click Batch Recall Shield</h3>
+            <p class="text-xs text-gray-400">Freeze any recalled lot across all 5 facilities immediately (requires biometric/PIN sign-off)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="recallBatchInput" type="text" placeholder="Enter Batch ID (e.g. D-HEP-01)" class="bg-[#050507] border border-[#1e2028] rounded-lg px-3 py-1.5 text-xs text-white font-mono-num" />
+            <button id="triggerRecallBtn" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-semibold">Freeze Recalled Lot</button>
+            <button id="clearRecallsBtn" class="px-3 py-1.5 rounded-lg border border-[#1e2028] text-gray-300 text-xs">Clear Recalls</button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="cmd-panel p-4 flex flex-wrap items-center gap-3">
+          <input id="invSearchInput" type="text" placeholder="Search medicine, WHO ATC, batch ID, or facility..." class="flex-1 min-w-[200px] bg-[#050507] border border-[#1e2028] rounded-lg px-3 py-2 text-xs text-gray-100" />
+          <select id="invFacilityFilter" class="bg-[#050507] border border-[#1e2028] rounded-lg px-3 py-2 text-xs text-gray-200"></select>
+          <select id="invStatusFilter" class="bg-[#050507] border border-[#1e2028] rounded-lg px-3 py-2 text-xs text-gray-200">
+            <option value="ALL">All Risk Levels</option>
+            <option value="Critical">Critical (&lt;5d)</option>
+            <option value="Warning">Warning (5–10d)</option>
+            <option value="Safe">Safe (&gt;10d)</option>
+          </select>
+          <select id="invExpiryFilter" class="bg-[#050507] border border-[#1e2028] rounded-lg px-3 py-2 text-xs text-gray-200">
+            <option value="ALL">All Expiry Windows</option>
+            <option value="EXP30">Expiring &le; 30 Days</option>
+            <option value="WASTE">Has Wastage Risk (&gt;0)</option>
+          </select>
+          <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+            <input id="invColdChainOnly" type="checkbox" class="rounded bg-[#050507]" /> Cold-Chain 2-8°C
+          </label>
+        </div>
+
+        <div id="expirySummaryStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+
+        <div class="cmd-panel overflow-hidden">
+          <div class="px-5 py-3 border-b border-[#1e2028] flex justify-between items-center">
+            <h3 class="text-sm font-semibold text-white">Live Batch Inventory, ABC-VED &amp; Expiry Countdowns</h3>
+            <span id="invCountLabel" class="text-xs font-mono-num text-gray-400">0 batches</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#1e2028] bg-[#050507]/70 text-gray-400 uppercase text-[10px]">
+                  <th class="py-3 px-4">Batch / Medicine / ATC</th>
+                  <th class="py-3 px-4">Facility</th>
+                  <th class="py-3 px-4">ABC-VED</th>
+                  <th class="py-3 px-4 text-right">Stock</th>
+                  <th class="py-3 px-4">Cover</th>
+                  <th class="py-3 px-4">Expiry Countdown</th>
+                  <th class="py-3 px-4 text-right">Wastage Risk</th>
+                  <th class="py-3 px-4">Status / Recall</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody" class="divide-y divide-[#1e2028]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: FEFO REDISTRIBUTION, LIVENESS & SHA-256 LEDGER -->
+      <section id="view-redistribution" class="view-section hidden space-y-6">
+        <div id="redistributionSummary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+        <!-- Receiving-Dock On-Device Face Presence & Blink Liveness Check -->
+        <div class="cmd-panel p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-white">On-Device Face Presence &amp; Blink Liveness Check (Receiving Dock)</h3>
+              <p class="text-xs text-gray-400">100% on-device MediaPipe FaceLandmarker + blendshape blink check. Raw video frames are never stored or uploaded.</p>
+            </div>
+            <span id="livenessBadge" class="badge badge-muted">Pending Verification</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-5 bg-[#050507] border border-[#1e2028] rounded-lg p-2 flex flex-col items-center justify-center min-h-[170px]">
+              <video id="livenessVideo" class="w-full max-h-[160px] rounded object-cover hidden" muted playsinline></video>
+              <div id="livenessStatusText" class="text-xs text-gray-400 text-center px-3 py-4">Camera idle. Start webcam check or use 1-click simulation fallback.</div>
+            </div>
+            <div class="md:col-span-7 flex flex-wrap gap-2.5">
+              <button id="startLivenessBtn" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Start Webcam Blink Liveness</button>
+              <button id="stopLivenessBtn" class="px-3 py-2 rounded-lg border border-[#1e2028] text-gray-300 text-xs">Stop Camera</button>
+              <button id="simLivenessBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600/20 border border-emerald-500/40 hover:bg-emerald-600/30 text-emerald-300 text-xs font-semibold">Simulate Receiving Officer Verification</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEFO Match Cards -->
+        <div class="cmd-panel p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-sm font-semibold text-white">Constrained FEFO Batch Redistribution Engine</h3>
+              <p class="text-xs text-gray-400">Enforces Transit &lt; Expiry &amp; Receiver Shelf-Life Capacity; Category I / Cold-Chain requires Biometric/PIN sign-off</p>
+            </div>
+            <select id="transferFilterSelect" class="bg-[#050507] border border-[#1e2028] rounded-lg px-2.5 py-1.5 text-xs text-gray-200">
+              <option value="ALL">All FEFO Matches</option>
+              <option value="CRITICAL">Critical (&lt;5d) Only</option>
+              <option value="EXPIRY">Expiry Rescue Only</option>
+            </select>
+          </div>
+          <div id="redistributionCards" class="space-y-3.5"></div>
+        </div>
+
+        <!-- SHA-256 Hash-Chained Audit Ledger -->
+        <div class="cmd-panel overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-[#1e2028] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-white">SHA-256 Hash-Chained Audit Ledger</h3>
+              <p class="text-xs text-gray-400">Cryptographic chain linking prevHash &rarr; payload + credentialId &rarr; currentHash</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="verifyAuditChainBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Verify Audit Chain</button>
+              <button id="tamperAuditTestBtn" class="px-3 py-1.5 rounded-lg border border-amber-500/40 text-amber-300 text-xs">Test Tamper Detection</button>
+              <button id="exportTransfersBtn" class="px-3 py-1.5 rounded-lg bg-[#050507] border border-[#1e2028] text-xs text-gray-200">Export Ledger JSON</button>
+            </div>
+          </div>
+          <div id="auditChainVerifyBanner" class="hidden px-5 py-2 text-xs border-b border-[#1e2028]"></div>
+          <div id="transferAuditContainer" class="p-4"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PROCUREMENT & ABC-VED PLANNER -->
+      <section id="view-procurement" class="view-section hidden space-y-5">
+        <div id="procurementSummary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+        <div class="cmd-panel overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#1e2028] flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-white">ABC-VED Matrix, Statistical Forecasting &amp; EOQ Planner</h3>
+              <p class="text-xs text-gray-400">Cat I (99% Z=2.326) &bull; Cat II (95% Z=1.645) &bull; Cat III (90% Z=1.28) &bull; Combined SS, ROP &amp; EOQ</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="flex items-center gap-1.5 text-xs text-gray-300 mr-2">
+                <input id="poOnlyNeededToggle" type="checkbox" checked class="rounded bg-[#050507]" /> Reorder Triggers Only
+              </label>
+              <button id="downloadPoCsvBtn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Generate PO (CSV)</button>
+              <button id="downloadPoJsonBtn" class="px-3 py-1.5 rounded-lg bg-[#050507] border border-[#1e2028] text-gray-200 text-xs">Export PO (JSON)</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#1e2028] bg-[#050507]/70 text-gray-400 uppercase text-[10px]">
+                  <th class="py-3 px-4">Facility &amp; Medicine</th>
+                  <th class="py-3 px-4">ABC-VED (CSL)</th>
+                  <th class="py-3 px-4">Demand Pattern</th>
+                  <th class="py-3 px-4 text-right">Inv Pos</th>
+                  <th class="py-3 px-4 text-right">SS / ROP</th>
+                  <th class="py-3 px-4 text-right">EOQ</th>
+                  <th class="py-3 px-4 text-right">Est. PO (INR)</th>
+                  <th class="py-3 px-4">Priority</th>
+                  <th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="procurementTableBody" class="divide-y divide-[#1e2028]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: COLD-CHAIN, CCE GAPS & WHO ATC SUBSTITUTION -->
+      <section id="view-coldchain" class="view-section hidden space-y-6">
+        <div class="cmd-panel p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-white">72-Hour 2–8°C Cold-Chain Telemetry &amp; Breach Quarantine</h3>
+              <p class="text-xs text-gray-400">Simulating a thermal excursion (&gt;8°C) locks all 2–8°C batches at that facility from redistribution</p>
+            </div>
+            <div id="breachButtonsRow" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div class="relative h-[270px] w-full">
+            <canvas id="coldChainTelemetryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="cmd-panel p-5 space-y-3">
+          <h3 class="text-sm font-semibold text-white">Cold-Chain Equipment (CCE) &amp; 5-Year GAPS Capacity Analysis</h3>
+          <div id="cceGapsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3"></div>
+        </div>
+
+        <div class="cmd-panel p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-semibold text-white">WHO ATC Level-4 Emergency Substitution Engine</h3>
+              <p class="text-xs text-gray-400">Triggered when cover &lt; 1 day and shortest valid inter-facility transit exceeds 24 hours</p>
+            </div>
+          </div>
+          <div id="atcSubstitutionsContainer" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: WHAT-IF SIMULATOR, GS1 SCANNER, CSV & OFFLINE PWA -->
+      <section id="view-simulator" class="view-section hidden space-y-6">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <!-- What-If Simulator -->
+          <div class="xl:col-span-6 cmd-panel p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-white">Outbreak &amp; Lead-Time Stress Simulator</h3>
+              <button id="resetSimSlidersBtn" class="px-2.5 py-1 rounded border border-[#1e2028] text-xs text-gray-300">Reset (1.0x)</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button class="sim-preset px-2.5 py-1 rounded bg-[#050507] border border-[#1e2028] text-xs" data-global="1.0" data-resp="1.0" data-emerg="1.0" data-delay="0">Baseline</button>
+              <button class="sim-preset px-2.5 py-1 rounded bg-[#050507] border border-[#1e2028] text-xs text-amber-300" data-global="1.35" data-resp="1.6" data-emerg="1.2" data-delay="1">Flu Spike</button>
+              <button class="sim-preset px-2.5 py-1 rounded bg-[#050507] border border-[#1e2028] text-xs text-red-300" data-global="1.75" data-resp="1.4" data-emerg="2.0" data-delay="2">Acute Outbreak</button>
+              <button class="sim-preset px-2.5 py-1 rounded bg-[#050507] border border-[#1e2028] text-xs text-blue-300" data-global="1.15" data-resp="1.0" data-emerg="1.0" data-delay="4">Freight Delay (+4d)</button>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div><div class="flex justify-between mb-1"><span>Global Demand</span><span id="simGlobalVal" class="font-mono-num text-blue-400">1.00x</span></div><input id="simGlobalSlider" type="range" min="0.5" max="3.0" step="0.05" value="1.0" class="cmd-slider" /></div>
+              <div><div class="flex justify-between mb-1"><span>Respiratory &amp; Antibiotic</span><span id="simRespVal" class="font-mono-num text-amber-400">1.00x</span></div><input id="simRespSlider" type="range" min="1.0" max="2.5" step="0.05" value="1.0" class="cmd-slider" /></div>
+              <div><div class="flex justify-between mb-1"><span>Emergency &amp; Trauma</span><span id="simEmergVal" class="font-mono-num text-red-400">1.00x</span></div><input id="simEmergSlider" type="range" min="1.0" max="2.5" step="0.05" value="1.0" class="cmd-slider" /></div>
+              <div><div class="flex justify-between mb-1"><span>Supplier Lead-Time Delay</span><span id="simDelayVal" class="font-mono-num text-emerald-400">+0 days</span></div><input id="simDelaySlider" type="range" min="0" max="7" step="1" value="0" class="cmd-slider" /></div>
+            </div>
+            <div id="simImpactPanel" class="p-3.5 rounded-lg bg-[#050507] border border-blue-500/30 space-y-2"></div>
+          </div>
+
+          <!-- GS1 DataMatrix & QR Scanner -->
+          <div class="xl:col-span-6 cmd-panel p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-semibold text-white">GS1 DataMatrix &amp; QR Batch Scanner</h3>
+                <p class="text-xs text-gray-400">Native BarcodeDetector / html5-qrcode fallback + Modulo-10 GTIN-14 &amp; Calendar Expiry AI parser</p>
+              </div>
+              <div class="flex gap-2">
+                <button id="startGs1CamBtn" class="px-2.5 py-1.5 rounded bg-blue-600 text-white text-xs font-semibold">Camera Scan</button>
+                <button id="stopGs1CamBtn" class="px-2.5 py-1.5 rounded border border-[#1e2028] text-gray-300 text-xs">Stop</button>
+              </div>
+            </div>
+            <video id="gs1Video" class="hidden w-full max-h-40 rounded bg-black object-cover"></video>
+            <div id="gs1QrReader" class="w-full"></div>
+            <div id="gs1CamStatus" class="text-[11px] text-gray-400">Select a Sample GS1 Preset or paste any GS1 string below:</div>
+            <div class="flex flex-wrap gap-1.5" id="gs1PresetsRow"></div>
+            <div class="flex gap-2">
+              <input id="gs1RawInput" type="text" placeholder="(01)08901234567890(17)270311(10)A-INS-01(21)SN90421" class="flex-1 bg-[#050507] border border-[#1e2028] rounded-lg px-3 py-1.5 text-xs font-mono-num text-white" />
+              <button id="parseGs1Btn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Parse GS1</button>
+            </div>
+            <div id="gs1ResultBox" class="p-3 rounded-lg bg-[#050507] border border-[#1e2028] text-xs text-gray-300">Awaiting scan or preset...</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <!-- Offline-First Clinic Queue -->
+          <div class="xl:col-span-6 cmd-panel p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-semibold text-white">Offline-First Clinic Queue (IndexedDB)</h3>
+                <p class="text-xs text-gray-400">Log local dispensing or emergency requests offline and reconcile on reconnect</p>
+              </div>
+              <button id="reconcileOfflineBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Reconcile Queue</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <select id="offlineFacSelect" class="bg-[#050507] border border-[#1e2028] rounded px-2.5 py-1.5 text-gray-200"></select>
+              <input id="offlineNoteInput" type="text" placeholder="Dispense / Request note (e.g. 2u Insulin)" class="bg-[#050507] border border-[#1e2028] rounded px-2.5 py-1.5 text-white" />
+              <button id="queueOfflineActionBtn" class="px-3 py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-semibold">Log Offline Event</button>
+            </div>
+            <div id="offlineQueueList" class="space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
+          </div>
+
+          <!-- CSV Upload -->
+          <div class="xl:col-span-6 cmd-panel p-5 space-y-3">
+            <h3 class="text-sm font-semibold text-white">Custom CSV Ingestion &amp; Baseline Reset</h3>
+            <label id="csvDropZone" for="csvFileInput" class="flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed border-[#2d3140] hover:border-blue-500/60 bg-[#050507] cursor-pointer text-center">
+              <span class="text-xs font-semibold text-gray-200">Click or drop custom hospital_inventory.csv</span>
+              <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" />
+            </label>
+            <div id="csvUploadStatus" class="text-xs text-gray-400">Active dataset: Default 5-Facility Hospital Network (88 batches)</div>
+            <div class="flex gap-2">
+              <button id="downloadCsvTemplateBtn" class="flex-1 py-2 rounded-lg bg-[#050507] border border-[#1e2028] text-xs text-gray-200">Download CSV Template</button>
+              <button id="resetDemoDataFullBtn" class="flex-1 py-2 rounded-lg bg-red-500/15 border border-red-500/35 text-xs text-red-300 font-semibold">Reset All Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Biometric / Pharmacist PIN Sign-Off Modal -->
+  <div id="biometricModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cmd-panel max-w-md w-full p-5 space-y-4 border-blue-500/40">
+      <div class="flex items-center justify-between border-b border-[#1e2028] pb-3">
+        <div>
+          <h3 class="text-sm font-semibold text-white">Biometric &amp; Cryptographic Authorization</h3>
+          <p id="bioActionLabel" class="text-xs text-blue-300 mt-0.5"></p>
+        </div>
+        <button id="closeBioModalBtn" class="text-gray-400 hover:text-white text-sm px-2">✕</button>
+      </div>
+      <div id="bioStatusMsg" class="text-xs text-gray-300 bg-[#050507] border border-[#1e2028] rounded-lg p-3">
+        Category I / Cold-Chain / Recall actions require W3C WebAuthn biometric sign-off or Pharmacist PIN + WebCrypto fallback.
+      </div>
+      <div class="space-y-3">
+        <button id="bioWebAuthnBtn" class="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">
+          Verify via Fingerprint / Platform Biometric (WebAuthn)
+        </button>
+        <div class="flex items-center gap-2 text-[11px] text-gray-500">
+          <div class="flex-1 h-px bg-[#1e2028]"></div>
+          <span>OR Pharmacist PIN Fallback (Demo: 2026)</span>
+          <div class="flex-1 h-px bg-[#1e2028]"></div>
+        </div>
+        <div class="flex gap-2">
+          <input id="bioPinInput" type="password" value="2026" maxlength="8" placeholder="PIN (2026)" class="flex-1 bg-[#050507] border border-[#1e2028] rounded-lg px-3 py-2 text-xs font-mono-num text-white" />
+          <button id="bioPinBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Sign with PIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PO Modal -->
+  <div id="poModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cmd-panel max-w-xl w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#1e2028] pb-3">
+        <div>
+          <h3 class="text-sm font-semibold text-white">Generated Purchase Order Draft</h3>
+          <p id="poModalSubtitle" class="text-xs text-gray-400"></p>
+        </div>
+        <button id="closePoModalBtn" class="text-gray-400 hover:text-white text-sm px-2 py-1">✕</button>
+      </div>
+      <pre id="poModalContent" class="p-3.5 rounded-lg bg-[#050507] border border-[#1e2028] text-[11px] font-mono-num text-emerald-300 overflow-x-auto max-h-72"></pre>
+      <div class="flex justify-end">
+        <button id="poModalDownloadBtn" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Download PO JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm"></div>
+
+  <!-- Data Bootstrap + Modular ES6 Scripts -->
+  <script src="data/inventory_intelligence.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/biometrics.js"></script>
+  <script src="js/voice_i18n.js"></script>
+  <script src="js/gs1_parser.js"></script>
+  <script src="js/offline_sync.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

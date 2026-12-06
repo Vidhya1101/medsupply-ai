@@ -1,0 +1,17 @@
+{
+  "name": "Project MedSupply — Clinical Supply Intelligence",
+  "short_name": "MedSupply AI",
+  "description": "Last-Mile Medicine Supply Intelligence, Cold-Chain Monitor, and Offline Clinic PWA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
