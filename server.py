@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """
-Project MedSupply — Zero-Bloat Local Secure-Context Launcher
-Serves the application at http://localhost:8000 using Python 3 standard library,
-unlocking WebAuthn, getUserMedia (Camera/Mic), Web Speech, and Service Workers.
+Project MedSupply — Zero-Bloat Local & Cloud Run Server
+Serves the application using Python 3 standard library, supporting both local
+http://localhost:8000 and Google Cloud Run (0.0.0.0:$PORT).
 """
 
 from __future__ import annotations
 
 import functools
 import http.server
-import mimetypes
+import os
 import socketserver
 import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-HOST = "localhost"
-PORT = 8000
+HOST = os.environ.get("HOST", "0.0.0.0")
+PORT = int(os.environ.get("PORT", 8080))
 
 
 class MedSupplyHandler(http.server.SimpleHTTPRequestHandler):
