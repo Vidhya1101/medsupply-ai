@@ -53,10 +53,23 @@
 
 ---
 
-## 5. Launch Instructions (2 Steps)
+## 5. Architecture, Security & Accessibility Verification
+
+| Pillar | Verification Control | Implementation & Port / Test Status |
+| :--- | :--- | :--- |
+| **Security Headers & PIN Gate** | Strict PIN validation (`PIN === "2026"`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin` | Enforced in `js/biometrics.js` (`authorizeAction`) and `server.py` (`MedSupplyHandler.end_headers`). |
+| **Tamper-Evident Audit Chain** | SHA-256 hash chaining (`prevHash -> canonical(payload + credentialId) -> currentHash`) | Verified via `verify_audit_chain` and live UI **Verify Audit Chain** / tamper test. |
+| **PQS Cold-Chain Capacity Checks** | Flags `cold_chain_capacity_warning: true` on `2–8°C` transfers targeting 5-year GAPS deficit facilities (`FAC-C` / `FAC-E`) | Enforced in `supply_engine.py`, `js/engine.js`, and surfaced in XAI recommendations. |
+| **GS1 & Engine Parity** | GTIN-14 Modulo-10, calendar expiry validation, multi-tranche FEFO cumulative cover, safe AI `(10)`/`(21)` parsing | **11/11 unit tests passing** in `tests/test_supply_engine.py` + `js/gs1_parser.js`. |
+| **Accessibility (WCAG 2.1)** | Keyboard `Skip to main content` link, `:focus-visible` focus rings, `aria-live="polite"` on view title & toast alerts | Implemented in `index.html` and `css/styles.css`. |
+| **Local & Cloud Run Ports** | Local default `PORT=8000` (`http://localhost:8000`) and Cloud Run `ENV PORT=8080` in `Dockerfile` | Configured in `server.py` and `Dockerfile`. |
+
+---
+
+## 6. Launch Instructions (2 Steps)
 
 ```bash
-# Step 1: Start the Secure-Context Python 3 HTTP launcher
+# Step 1: Start the Secure-Context Python 3 HTTP launcher (port 8000 locally; Cloud Run uses PORT=8080)
 python server.py
 
 # Step 2: Open in your browser

@@ -16,7 +16,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 HOST = os.environ.get("HOST", "0.0.0.0")
-PORT = int(os.environ.get("PORT", 8080))
+PORT = int(os.environ.get("PORT", 8000))
 
 
 class MedSupplyHandler(http.server.SimpleHTTPRequestHandler):
@@ -33,6 +33,9 @@ class MedSupplyHandler(http.server.SimpleHTTPRequestHandler):
     }
 
     def end_headers(self) -> None:
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         path_lower = self.path.lower()
         if path_lower.endswith(".json") or path_lower.endswith("sw.js"):
             self.send_header("Cache-Control", "no-store")

@@ -177,7 +177,7 @@
         error: `Enter 4-digit Pharmacist PIN (Demo PIN: ${DEMO_PIN}) to sign off.`,
       };
     }
-    if (trimmed !== DEMO_PIN && trimmed.length < 4) {
+    if (trimmed !== DEMO_PIN) {
       return { authorized: false, error: 'Invalid Pharmacist PIN.' };
     }
     const keyHash = await sha256Hex(`MEDSUPPLY-PIN:${trimmed}:${window.location.host || 'local'}`);

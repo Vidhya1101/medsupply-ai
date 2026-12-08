@@ -2,7 +2,7 @@
   "metadata": {
     "project": "Project MedSupply",
     "version": "2.0.0",
-    "generated_at": "2026-12-06T13:36:55.844488+00:00",
+    "generated_at": "2026-12-08T08:58:43.450896+00:00",
     "forecast_mode": "sba",
     "currency": "INR"
   },
@@ -6465,7 +6465,7 @@
       "unit_cost_inr": 95.0,
       "expiry_recommendation": "FEFO Internal Rotation",
       "stockout_status": "Safe",
-      "days_until_stockout": 11.2
+      "days_until_stockout": 32.0
     },
     {
       "batch_id": "A-CEF-02",
@@ -6897,7 +6897,7 @@
       "unit_cost_inr": 650.0,
       "expiry_recommendation": "Priority FEFO Rescue",
       "stockout_status": "Safe",
-      "days_until_stockout": 26.7
+      "days_until_stockout": 66.7
     },
     {
       "batch_id": "B-INS-B2",
@@ -7032,7 +7032,7 @@
       "unit_cost_inr": 55.0,
       "expiry_recommendation": "FEFO Internal Rotation",
       "stockout_status": "Safe",
-      "days_until_stockout": 18.8
+      "days_until_stockout": 40.0
     },
     {
       "batch_id": "B-PAR-02",
@@ -7437,7 +7437,7 @@
       "unit_cost_inr": 160.0,
       "expiry_recommendation": "Priority FEFO Rescue",
       "stockout_status": "Safe",
-      "days_until_stockout": 40.0
+      "days_until_stockout": 120.0
     },
     {
       "batch_id": "C-ADR-02",
@@ -7626,7 +7626,7 @@
       "unit_cost_inr": 72.0,
       "expiry_recommendation": "Priority FEFO Rescue",
       "stockout_status": "Safe",
-      "days_until_stockout": 25.0
+      "days_until_stockout": 61.1
     },
     {
       "batch_id": "C-PAN-02",
@@ -7680,7 +7680,7 @@
       "unit_cost_inr": 12.0,
       "expiry_recommendation": "Priority FEFO Rescue",
       "stockout_status": "Safe",
-      "days_until_stockout": 26.2
+      "days_until_stockout": 56.2
     },
     {
       "batch_id": "C-MET-02",
@@ -7977,7 +7977,7 @@
       "unit_cost_inr": 310.0,
       "expiry_recommendation": "Priority FEFO Rescue",
       "stockout_status": "Safe",
-      "days_until_stockout": 22.0
+      "days_until_stockout": 52.0
     },
     {
       "batch_id": "D-HEP-02",
@@ -8139,7 +8139,7 @@
       "unit_cost_inr": 44.0,
       "expiry_recommendation": "Priority FEFO Rescue",
       "stockout_status": "Safe",
-      "days_until_stockout": 32.5
+      "days_until_stockout": 77.5
     },
     {
       "batch_id": "D-AZI-02",
@@ -8382,7 +8382,7 @@
       "unit_cost_inr": 18.0,
       "expiry_recommendation": "Priority FEFO Rescue",
       "stockout_status": "Safe",
-      "days_until_stockout": 36.0
+      "days_until_stockout": 54.0
     },
     {
       "batch_id": "E-AMX-02",
@@ -8490,7 +8490,7 @@
       "unit_cost_inr": 145.0,
       "expiry_recommendation": "Priority FEFO Rescue",
       "stockout_status": "Safe",
-      "days_until_stockout": 22.5
+      "days_until_stockout": 52.5
     },
     {
       "batch_id": "E-SAL-02",
@@ -8652,7 +8652,7 @@
       "unit_cost_inr": 62.0,
       "expiry_recommendation": "Priority FEFO Rescue",
       "stockout_status": "Safe",
-      "days_until_stockout": 31.4
+      "days_until_stockout": 77.1
     },
     {
       "batch_id": "E-RNG-02",
@@ -8800,6 +8800,7 @@
       "category": "Antibiotic IV",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-A",
       "from_facility_name": "City General Hospital",
       "from_short_name": "Facility A",
@@ -8849,6 +8850,7 @@
       "category": "Endocrinology",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-B",
       "from_facility_name": "Metro Care Medical Center",
       "from_short_name": "Facility B",
@@ -8898,6 +8900,7 @@
       "category": "Antibiotic IV",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-A",
       "from_facility_name": "City General Hospital",
       "from_short_name": "Facility A",
@@ -8947,6 +8950,7 @@
       "category": "Anticoagulant",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-D",
       "from_facility_name": "District Trauma Wing",
       "from_short_name": "Facility D",
@@ -8996,6 +9000,7 @@
       "category": "Emergency",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -9045,6 +9050,7 @@
       "category": "Maternal Care",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -9094,6 +9100,7 @@
       "category": "Analgesic IV",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-B",
       "from_facility_name": "Metro Care Medical Center",
       "from_short_name": "Facility B",
@@ -9143,6 +9150,7 @@
       "category": "GI Critical Care",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -9192,6 +9200,7 @@
       "category": "Respiratory",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-E",
       "from_facility_name": "Rural Primary Health Clinic",
       "from_short_name": "Facility E",
@@ -9241,6 +9250,7 @@
       "category": "Antibiotic Oral",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-D",
       "from_facility_name": "District Trauma Wing",
       "from_short_name": "Facility D",
@@ -9290,6 +9300,7 @@
       "category": "Antibiotic Oral",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-E",
       "from_facility_name": "Rural Primary Health Clinic",
       "from_short_name": "Facility E",
@@ -9339,6 +9350,7 @@
       "category": "Endocrinology",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -9388,6 +9400,7 @@
       "category": "IV Fluids",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-E",
       "from_facility_name": "Rural Primary Health Clinic",
       "from_short_name": "Facility E",
@@ -9437,6 +9450,7 @@
       "category": "Antibiotic IV",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-A",
       "from_facility_name": "City General Hospital",
       "from_short_name": "Facility A",
@@ -9456,7 +9470,7 @@
         "logistics_cold_chain": 20.6
       },
       "receiver_days_before": 3.3,
-      "receiver_days_after": 12.3,
+      "receiver_days_after": 14.0,
       "donor_days_before": 32.0,
       "donor_days_after": 21.2,
       "expiry_units_rescued": 0.0,
@@ -9470,7 +9484,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 12.3,
+          "receiver_cover_days": 14.0,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -9486,6 +9500,7 @@
       "category": "Anticoagulant",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -9505,7 +9520,7 @@
         "logistics_cold_chain": 21.6
       },
       "receiver_days_before": 3.7,
-      "receiver_days_after": 5.0,
+      "receiver_days_after": 16.1,
       "donor_days_before": 25.0,
       "donor_days_after": 22.5,
       "expiry_units_rescued": 0.0,
@@ -9519,7 +9534,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 5.0,
+          "receiver_cover_days": 16.1,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -9535,6 +9550,7 @@
       "category": "Antibiotic Oral",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -9554,7 +9570,7 @@
         "logistics_cold_chain": 21.6
       },
       "receiver_days_before": 3.7,
-      "receiver_days_after": 4.1,
+      "receiver_days_after": 16.1,
       "donor_days_before": 22.6,
       "donor_days_after": 22.1,
       "expiry_units_rescued": 0.0,
@@ -9568,7 +9584,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 4.1,
+          "receiver_cover_days": 16.1,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -9584,6 +9600,7 @@
       "category": "Anticoagulant",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -9633,6 +9650,7 @@
       "category": "Anticoagulant",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-A",
       "from_facility_name": "City General Hospital",
       "from_short_name": "Facility A",
@@ -9652,7 +9670,7 @@
         "logistics_cold_chain": 19.4
       },
       "receiver_days_before": 3.4,
-      "receiver_days_after": 14.7,
+      "receiver_days_after": 16.2,
       "donor_days_before": 22.5,
       "donor_days_after": 11.2,
       "expiry_units_rescued": 0.0,
@@ -9666,7 +9684,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 14.7,
+          "receiver_cover_days": 16.2,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -9682,6 +9700,7 @@
       "category": "Antibiotic IV",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-D",
       "from_facility_name": "District Trauma Wing",
       "from_short_name": "Facility D",
@@ -9701,7 +9720,7 @@
         "logistics_cold_chain": 18.4
       },
       "receiver_days_before": 3.3,
-      "receiver_days_after": 5.3,
+      "receiver_days_after": 16.0,
       "donor_days_before": 20.5,
       "donor_days_after": 17.7,
       "expiry_units_rescued": 0.0,
@@ -9715,7 +9734,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 5.3,
+          "receiver_cover_days": 16.0,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -9731,6 +9750,7 @@
       "category": "IV Fluids",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-B",
       "from_facility_name": "Metro Care Medical Center",
       "from_short_name": "Facility B",
@@ -9750,7 +9770,7 @@
         "logistics_cold_chain": 18.4
       },
       "receiver_days_before": 3.3,
-      "receiver_days_after": 8.8,
+      "receiver_days_after": 12.6,
       "donor_days_before": 17.3,
       "donor_days_after": 10.0,
       "expiry_units_rescued": 0.0,
@@ -9764,7 +9784,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 8.8,
+          "receiver_cover_days": 12.6,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -9780,6 +9800,7 @@
       "category": "Maternal Care",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-A",
       "from_facility_name": "City General Hospital",
       "from_short_name": "Facility A",
@@ -9799,7 +9820,7 @@
         "logistics_cold_chain": 19.4
       },
       "receiver_days_before": 3.9,
-      "receiver_days_after": 7.1,
+      "receiver_days_after": 16.1,
       "donor_days_before": 20.0,
       "donor_days_after": 16.9,
       "expiry_units_rescued": 0.0,
@@ -9813,7 +9834,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 7.1,
+          "receiver_cover_days": 16.1,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -9829,6 +9850,7 @@
       "category": "GI Critical Care",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -9848,7 +9870,7 @@
         "logistics_cold_chain": 20.0
       },
       "receiver_days_before": 4.1,
-      "receiver_days_after": 7.8,
+      "receiver_days_after": 16.1,
       "donor_days_before": 61.1,
       "donor_days_after": 50.0,
       "expiry_units_rescued": 0.0,
@@ -9862,7 +9884,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 7.8,
+          "receiver_cover_days": 16.1,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -9878,6 +9900,7 @@
       "category": "Analgesic IV",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-B",
       "from_facility_name": "Metro Care Medical Center",
       "from_short_name": "Facility B",
@@ -9897,7 +9920,7 @@
         "logistics_cold_chain": 20.6
       },
       "receiver_days_before": 4.4,
-      "receiver_days_after": 8.1,
+      "receiver_days_after": 16.0,
       "donor_days_before": 40.0,
       "donor_days_after": 31.2,
       "expiry_units_rescued": 0.0,
@@ -9911,7 +9934,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 8.1,
+          "receiver_cover_days": 16.0,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -9927,6 +9950,7 @@
       "category": "Respiratory",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-E",
       "from_facility_name": "Rural Primary Health Clinic",
       "from_short_name": "Facility E",
@@ -9946,7 +9970,7 @@
         "logistics_cold_chain": 13.1
       },
       "receiver_days_before": 3.3,
-      "receiver_days_after": 6.2,
+      "receiver_days_after": 16.2,
       "donor_days_before": 52.5,
       "donor_days_after": 46.5,
       "expiry_units_rescued": 0.0,
@@ -9960,7 +9984,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 6.2,
+          "receiver_cover_days": 16.2,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -9976,6 +10000,7 @@
       "category": "IV Fluids",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-E",
       "from_facility_name": "Rural Primary Health Clinic",
       "from_short_name": "Facility E",
@@ -9995,7 +10020,7 @@
         "logistics_cold_chain": 11.9
       },
       "receiver_days_before": 3.3,
-      "receiver_days_after": 6.7,
+      "receiver_days_after": 16.0,
       "donor_days_before": 77.1,
       "donor_days_after": 48.9,
       "expiry_units_rescued": 0.0,
@@ -10009,7 +10034,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 6.7,
+          "receiver_cover_days": 16.0,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -10025,6 +10050,7 @@
       "category": "Endocrinology",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": true,
       "from_facility_id": "FAC-B",
       "from_facility_name": "Metro Care Medical Center",
       "from_short_name": "Facility B",
@@ -10074,6 +10100,7 @@
       "category": "Emergency",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -10123,6 +10150,7 @@
       "category": "Endocrinology",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -10142,7 +10170,7 @@
         "logistics_cold_chain": 13.1
       },
       "receiver_days_before": 4.1,
-      "receiver_days_after": 4.6,
+      "receiver_days_after": 16.0,
       "donor_days_before": 56.2,
       "donor_days_after": 55.1,
       "expiry_units_rescued": 0.0,
@@ -10156,7 +10184,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 4.6,
+          "receiver_cover_days": 16.0,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -10172,6 +10200,7 @@
       "category": "Endocrinology",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-B",
       "from_facility_name": "Metro Care Medical Center",
       "from_short_name": "Facility B",
@@ -10221,6 +10250,7 @@
       "category": "Emergency",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -10270,6 +10300,7 @@
       "category": "Emergency",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -10289,7 +10320,7 @@
         "logistics_cold_chain": 21.6
       },
       "receiver_days_before": 8.3,
-      "receiver_days_after": 15.0,
+      "receiver_days_after": 16.1,
       "donor_days_before": 120.0,
       "donor_days_after": 108.0,
       "expiry_units_rescued": 0.0,
@@ -10303,7 +10334,7 @@
           "donor_batch_wastage_inr": 0.0
         },
         "with_ai_transfer": {
-          "receiver_cover_days": 15.0,
+          "receiver_cover_days": 16.1,
           "donor_batch_wastage_after_units": 0.0,
           "expiry_rescued_units": 0.0,
           "value_saved_inr": 0.0
@@ -10319,6 +10350,7 @@
       "category": "Antibiotic Oral",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-E",
       "from_facility_name": "Rural Primary Health Clinic",
       "from_short_name": "Facility E",
@@ -10368,6 +10400,7 @@
       "category": "Maternal Care",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": true,
       "from_facility_id": "FAC-A",
       "from_facility_name": "City General Hospital",
       "from_short_name": "Facility A",
@@ -10417,6 +10450,7 @@
       "category": "Emergency",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -10466,6 +10500,7 @@
       "category": "Antibiotic Oral",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",
@@ -10515,6 +10550,7 @@
       "category": "IV Fluids",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-E",
       "from_facility_name": "Rural Primary Health Clinic",
       "from_short_name": "Facility E",
@@ -10564,6 +10600,7 @@
       "category": "Emergency Antitoxin",
       "cold_chain_required": true,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": true,
       "from_facility_id": "FAC-D",
       "from_facility_name": "District Trauma Wing",
       "from_short_name": "Facility D",
@@ -10613,6 +10650,7 @@
       "category": "Analgesic IV",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-B",
       "from_facility_name": "Metro Care Medical Center",
       "from_short_name": "Facility B",
@@ -10662,6 +10700,7 @@
       "category": "Antiemetic",
       "cold_chain_required": false,
       "cold_chain_verified": true,
+      "cold_chain_capacity_warning": false,
       "from_facility_id": "FAC-C",
       "from_facility_name": "Community Health Hub",
       "from_short_name": "Facility C",

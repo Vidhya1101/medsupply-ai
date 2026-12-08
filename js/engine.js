@@ -477,6 +477,7 @@
       }
 
       const usableBatches = [];
+      const lineBatchEntries = [];
       let quarantinedStock = 0;
       let usableStock = 0;
       let totalRawStock = 0;
@@ -518,10 +519,8 @@
         else if (isExpiringSoon && wastageUnits > 0) expiryAction = 'Priority FEFO Rescue';
         else if (isExpiringSoon) expiryAction = 'FEFO Internal Rotation';
 
-        const daysCoverLine = effectiveDaily > 0 ? roundTo(usableStock / effectiveDaily, 1) : 999.0;
-
         if (bStock > 0) {
-          batchAnalytics.push({
+          lineBatchEntries.push({
             batch_id: b.batch_id,
             facility_id: facId,
             facility_name: meta.facility_name,
@@ -545,8 +544,8 @@
             potential_wastage_value_inr: wastageValue,
             unit_cost_inr: meta.unit_cost_inr,
             expiry_recommendation: expiryAction,
-            stockout_status: classifyStockoutStatus(daysCoverLine),
-            days_until_stockout: daysCoverLine,
+            stockout_status: 'Safe',
+            days_until_stockout: 0.0,
           });
         }
       }
@@ -555,6 +554,11 @@
       const daysUntilStockout =
         effectiveDaily > 0 ? roundTo(usableStock / effectiveDaily, 1) : 999.0;
       const status = classifyStockoutStatus(daysUntilStockout);
+      for (const entry of lineBatchEntries) {
+        entry.days_until_stockout = daysUntilStockout;
+        entry.stockout_status = status;
+        batchAnalytics.push(entry);
+      }
 
       const forecast14d = [];
       for (let d = 0; d <= 14; d += 1) {
@@ -700,6 +704,13 @@
         if (needRemaining < 2) continue;
 
         let recvCoverDays = r.days_until_stockout;
+        let cumulativeReceived = 0;
+        const destCce = facMap.get(r.facility_id)?.cce || {};
+        const currVol = destCce.current_volume_liters;
+        const reqVol = destCce.required_5yr_volume_liters;
+        const coldChainCapacityWarning = Boolean(
+          r.cold_chain_required && currVol != null && reqVol != null && currVol < reqVol
+        );
 
         while (needRemaining >= 2) {
           let bestCandidate = null;
@@ -803,8 +814,9 @@
           const expiryUnitsRescued = roundTo(Math.max(0, wastageBefore - wastageAfter), 1);
           const valueSavedInr = roundTo(expiryUnitsRescued * dItem.unit_cost_inr, 2);
 
+          cumulativeReceived += transferQty;
           const recvDaysAfter = roundTo(
-            (r.total_stock + transferQty) / r.effective_daily_usage,
+            (r.total_stock + cumulativeReceived) / r.effective_daily_usage,
             1
           );
           const donorDaysAfter = roundTo(
@@ -823,6 +835,7 @@
             category: r.category,
             cold_chain_required: r.cold_chain_required,
             cold_chain_verified: ccOk,
+            cold_chain_capacity_warning: coldChainCapacityWarning,
             from_facility_id: dFacId,
             from_facility_name: dItem.facility_name,
             from_short_name: dItem.short_name,
@@ -868,7 +881,7 @@
           chosenBatch.batch_stock -= transferQty;
           dInfo.surplusRemaining -= transferQty;
           needRemaining -= transferQty;
-          recvCoverDays = roundTo((r.total_stock + transferQty) / r.effective_daily_usage, 1);
+          recvCoverDays = recvDaysAfter;
         }
       }
     }
@@ -940,6 +953,9 @@
     const aiInsights = redistributionRecommendations.slice(0, 10).map((rec) => {
       const severity = rec.receiver_days_before < 5.0 ? 'critical' : 'warning';
       const cf = rec.counterfactual;
+      const pqsNote = rec.cold_chain_capacity_warning
+        ? ` PQS Cold-Chain Alert: ${rec.to_short_name} 2–8°C CCE volume below 5-yr GAPS capacity.`
+        : '';
       return {
         id: `AI-${rec.recommendation_id}`,
         category: 'Smart Redistribution',
@@ -950,7 +966,7 @@
         title: `Transfer ${rec.transfer_qty}u ${rec.medicine_name} (Batch ${rec.donor_batch_id}): ${rec.from_short_name} → ${rec.to_short_name}`,
         root_cause: `${rec.to_facility_name} holds ${rec.receiver_days_before}d cover (${rec.abc_ved_category}); ${rec.from_facility_name} holds ${rec.donor_days_before}d cover with Batch ${rec.donor_batch_id} (${rec.donor_min_expiry_days}d shelf life).`,
         impact: `Without action: stockout at ${rec.to_short_name} in ${rec.receiver_days_before}d and ${cf.without_action.donor_batch_wastage_units}u expiry wastage (₹${cf.without_action.donor_batch_wastage_inr.toLocaleString('en-IN')}).`,
-        recommended_action: `Dispatch ${rec.transfer_qty}u over ${rec.distance_km} km (${rec.transit_days}d transit). Result: ${rec.to_short_name} rises ${rec.receiver_days_before}d → ${rec.receiver_days_after}d; rescues ${rec.expiry_units_rescued}u (₹${rec.value_saved_inr.toLocaleString('en-IN')}).`,
+        recommended_action: `Dispatch ${rec.transfer_qty}u over ${rec.distance_km} km (${rec.transit_days}d transit). Result: ${rec.to_short_name} rises ${rec.receiver_days_before}d → ${rec.receiver_days_after}d; rescues ${rec.expiry_units_rescued}u (₹${rec.value_saved_inr.toLocaleString('en-IN')}).${pqsNote}`,
         counterfactual: cf,
         score: rec.optimization_score,
         recommendation_id: rec.recommendation_id,

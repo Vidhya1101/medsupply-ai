@@ -129,12 +129,13 @@
             ais[ai2] = clean.slice(pos, fncIdx);
             pos = fncIdx + 1;
           } else {
-            // Missing FNC1 fallback: check if known AI (17) or (21) appears only if not at end
+            // Missing FNC1 fallback: only split AI (10) into AI (21) on explicit 21SN\d+
             const rest = clean.slice(pos);
-            if (ai2 === '10' && rest.includes('21') && /21[A-Za-z0-9]{4,}$/.test(rest) && !ais['21']) {
-              const splitIdx = rest.search(/21[A-Za-z0-9]{4,}$/);
+            const snMatch = rest.match(/21(SN\d+)$/);
+            if (ai2 === '10' && snMatch && !ais['21']) {
+              const splitIdx = snMatch.index;
               ais['10'] = rest.slice(0, splitIdx);
-              ais['21'] = rest.slice(splitIdx + 2);
+              ais['21'] = snMatch[1];
             } else {
               ais[ai2] = rest;
             }

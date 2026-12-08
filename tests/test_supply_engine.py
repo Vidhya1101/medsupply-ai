@@ -126,6 +126,91 @@ class TestMedSupplyEngine(unittest.TestCase):
         self.assertFalse(tampered["valid"])
         self.assertEqual(tampered["broken_index"], 0)
 
+    def test_multi_tranche_fefo_cumulative_receiver_cover(self) -> None:
+        base_row = {
+            "medicine_id": "MED-99",
+            "medicine_name": "Test Vial",
+            "who_atc_code": "J01XX01",
+            "ved_class": "V",
+            "category": "Emergency",
+            "cold_chain_flag": "Ambient",
+            "cold_chain_required": False,
+            "expiry_date": "2027-06-01",
+            "expiry_days": 150,
+            "sigma_d": 0.4,
+            "lead_time_days": 3.0,
+            "sigma_lt": 0.5,
+            "ordering_cost_s_inr": 200.0,
+            "holding_cost_h_inr": 40.0,
+            "unit_cost_inr": 100.0,
+            "backorders": 0.0,
+            "open_orders": 0.0,
+            "demand_history_30d": [2.0] * 30,
+        }
+        synthetic = [
+            {
+                **base_row,
+                "facility_id": "FAC-A",
+                "facility_name": "City General Hospital",
+                "batch_id": "A-99",
+                "batch_stock": 5.0,
+                "daily_usage": 2.0,
+            },
+            {
+                **base_row,
+                "facility_id": "FAC-C",
+                "facility_name": "Community Health Hub",
+                "batch_id": "C-99",
+                "batch_stock": 30.0,
+                "daily_usage": 2.0,
+            },
+            {
+                **base_row,
+                "facility_id": "FAC-B",
+                "facility_name": "Metro Care Medical Center",
+                "batch_id": "B-99",
+                "batch_stock": 45.0,
+                "daily_usage": 2.0,
+            },
+        ]
+        res = se.analyze_inventory(synthetic)
+        tranches = [
+            r for r in res["redistribution_recommendations"] if r["to_facility_id"] == "FAC-A"
+        ]
+        self.assertGreaterEqual(len(tranches), 2)
+        covers = sorted(t["receiver_days_after"] for t in tranches)
+        self.assertGreater(covers[-1], covers[0])
+        self.assertEqual(covers[-1], 16.0)
+
+    def test_pqs_cold_chain_capacity_warning(self) -> None:
+        cc_to_e = [
+            r
+            for r in self.intel["redistribution_recommendations"]
+            if r["cold_chain_required"] and r["to_facility_id"] in ("FAC-C", "FAC-E")
+        ]
+        self.assertTrue(len(cc_to_e) > 0)
+        self.assertTrue(all(r["cold_chain_capacity_warning"] for r in cc_to_e))
+
+        cc_to_a = [
+            r
+            for r in self.intel["redistribution_recommendations"]
+            if r["cold_chain_required"] and r["to_facility_id"] == "FAC-A"
+        ]
+        self.assertTrue(len(cc_to_a) > 0)
+        self.assertTrue(all(not r["cold_chain_capacity_warning"] for r in cc_to_a))
+
+    def test_gs1_lot_containing_21_not_truncated(self) -> None:
+        self.assertTrue(se.verify_gtin14_mod10("08901234567890"))
+        lot_with_21 = se.parse_gs1_string("01089012345678901727031110LOT21A99")
+        self.assertTrue(lot_with_21["valid"])
+        self.assertEqual(lot_with_21["batch_lot"], "LOT21A99")
+        self.assertIsNone(lot_with_21["serial"])
+
+        lot_and_serial = se.parse_gs1_string("01089012345678901727031110LOT219921SN11048")
+        self.assertTrue(lot_and_serial["valid"])
+        self.assertEqual(lot_and_serial["batch_lot"], "LOT2199")
+        self.assertEqual(lot_and_serial["serial"], "SN11048")
+
 
 if __name__ == "__main__":
     unittest.main()
