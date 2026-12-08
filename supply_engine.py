@@ -279,6 +279,7 @@ def analyze_inventory(
 
         # Check batch quarantine (Recall Shield OR Cold-Chain Excursion Breach)
         usable_batches = []
+        line_batch_entries: list[dict[str, Any]] = []
         quarantined_stock = 0.0
         usable_stock = 0.0
         total_raw_stock = 0.0
@@ -326,12 +327,8 @@ def analyze_inventory(
             else:
                 expiry_action = "Optimal Lifecycle"
 
-            days_cover_line = (
-                round(usable_stock / effective_daily, 1) if effective_daily > 0 else 999.0
-            )
-
             if b_stock > 0:
-                batch_analytics.append(
+                line_batch_entries.append(
                     {
                         "batch_id": b["batch_id"],
                         "facility_id": fac_id,
@@ -356,8 +353,8 @@ def analyze_inventory(
                         "potential_wastage_value_inr": wastage_value,
                         "unit_cost_inr": meta["unit_cost_inr"],
                         "expiry_recommendation": expiry_action,
-                        "stockout_status": classify_stockout_status(days_cover_line),
-                        "days_until_stockout": days_cover_line,
+                        "stockout_status": "Safe",
+                        "days_until_stockout": 0.0,
                     }
                 )
 
@@ -366,6 +363,10 @@ def analyze_inventory(
             round(usable_stock / effective_daily, 1) if effective_daily > 0 else 999.0
         )
         status = classify_stockout_status(days_until_stockout)
+        for entry in line_batch_entries:
+            entry["days_until_stockout"] = days_until_stockout
+            entry["stockout_status"] = status
+        batch_analytics.extend(line_batch_entries)
         forecast_14d = [
             round(max(0.0, usable_stock - (effective_daily * d)), 1) for d in range(15)
         ]
@@ -514,6 +515,16 @@ def analyze_inventory(
                 continue
 
             recv_cover_days = r["days_until_stockout"]
+            cumulative_received = 0
+            dest_cce = fac_map.get(r["facility_id"], {}).get("cce", {})
+            curr_vol = dest_cce.get("current_volume_liters")
+            req_vol = dest_cce.get("required_5yr_volume_liters")
+            cold_chain_capacity_warning = bool(
+                r["cold_chain_required"]
+                and curr_vol is not None
+                and req_vol is not None
+                and curr_vol < req_vol
+            )
 
             while need_remaining >= 2:
                 best_candidate = None
@@ -629,8 +640,9 @@ def analyze_inventory(
                 expiry_units_rescued = round(max(0.0, wastage_before - wastage_after), 1)
                 value_saved_inr = round(expiry_units_rescued * d_item["unit_cost_inr"], 2)
 
+                cumulative_received += transfer_qty
                 recv_days_after = round(
-                    (r["total_stock"] + transfer_qty) / r["effective_daily_usage"], 1
+                    (r["total_stock"] + cumulative_received) / r["effective_daily_usage"], 1
                 )
                 donor_days_after = round(
                     (d_item["total_stock"] - transfer_qty) / d_item["effective_daily_usage"], 1
@@ -647,6 +659,7 @@ def analyze_inventory(
                         "category": r["category"],
                         "cold_chain_required": r["cold_chain_required"],
                         "cold_chain_verified": cc_ok,
+                        "cold_chain_capacity_warning": cold_chain_capacity_warning,
                         "from_facility_id": d_fac_id,
                         "from_facility_name": d_item["facility_name"],
                         "from_short_name": d_item["short_name"],
@@ -694,9 +707,7 @@ def analyze_inventory(
                 chosen_batch["batch_stock"] -= transfer_qty
                 d_info["surplus_remaining"] -= transfer_qty
                 need_remaining -= transfer_qty
-                recv_cover_days = round(
-                    (r["total_stock"] + transfer_qty) / r["effective_daily_usage"], 1
-                )
+                recv_cover_days = recv_days_after
 
     redistribution_recommendations.sort(
         key=lambda x: (-x["optimization_score"], x["receiver_days_before"])
@@ -761,6 +772,11 @@ def analyze_inventory(
     for rec in redistribution_recommendations[:10]:
         severity = "critical" if rec["receiver_days_before"] < 5.0 else "warning"
         cf = rec["counterfactual"]
+        pqs_note = (
+            f" PQS Cold-Chain Alert: {rec['to_short_name']} 2–8°C CCE volume below 5-yr GAPS capacity."
+            if rec.get("cold_chain_capacity_warning")
+            else ""
+        )
         ai_insights.append(
             {
                 "id": f"AI-{rec['recommendation_id']}",
@@ -787,7 +803,7 @@ def analyze_inventory(
                 "recommended_action": (
                     f"Dispatch {rec['transfer_qty']}u over {rec['distance_km']} km ({rec['transit_days']}d transit). "
                     f"Result: {rec['to_short_name']} rises {rec['receiver_days_before']}d → {rec['receiver_days_after']}d; "
-                    f"rescues {rec['expiry_units_rescued']}u (₹{rec['value_saved_inr']:,.2f})."
+                    f"rescues {rec['expiry_units_rescued']}u (₹{rec['value_saved_inr']:,.2f}).{pqs_note}"
                 ),
                 "counterfactual": cf,
                 "score": rec["optimization_score"],
@@ -926,6 +942,78 @@ def parse_gs1_expiry_yymmdd(yymmdd: str) -> dict[str, Any]:
         return {"valid": True, "iso_date": dt.isoformat(), "end_of_month": False}
     except ValueError as exc:
         return {"valid": False, "error": str(exc)}
+
+
+def parse_gs1_string(raw_input: str) -> dict[str, Any]:
+    """Parse GS1 barcode string (parenthesized, \\x1D FNC1, or missing-FNC1 with 21SN\\d+)."""
+    raw = str(raw_input or "").strip()
+    if not raw:
+        return {"valid": False, "errors": ["Empty barcode payload"], "ais": {}}
+
+    ais: dict[str, str] = {}
+    errors: list[str] = []
+
+    if "(" in raw and ")" in raw:
+        for ai_code, val in re.findall(r"\((\d{2,4})\)([^()]+)", raw):
+            ais[ai_code] = val.replace("\x1d", "").strip()
+    else:
+        pos = 0
+        clean = re.sub(r"^\]d2", "", raw, flags=re.IGNORECASE)
+        while pos < len(clean):
+            if clean[pos] == "\x1d":
+                pos += 1
+                continue
+            ai2 = clean[pos : pos + 2]
+            if ai2 == "01" and pos + 16 <= len(clean):
+                ais["01"] = clean[pos + 2 : pos + 16]
+                pos += 16
+            elif ai2 == "17" and pos + 8 <= len(clean):
+                ais["17"] = clean[pos + 2 : pos + 8]
+                pos += 8
+            elif ai2 in ("10", "21"):
+                pos += 2
+                fnc_idx = clean.find("\x1d", pos)
+                if fnc_idx != -1:
+                    ais[ai2] = clean[pos:fnc_idx]
+                    pos = fnc_idx + 1
+                else:
+                    rest = clean[pos:]
+                    sn_match = re.search(r"21(SN\d+)$", rest) if ai2 == "10" else None
+                    if sn_match and "21" not in ais:
+                        ais["10"] = rest[: sn_match.start()]
+                        ais["21"] = sn_match.group(1)
+                    else:
+                        ais[ai2] = rest
+                    break
+            else:
+                errors.append(f"Unrecognized GS1 AI segment near '{clean[pos:pos + 6]}'")
+                break
+
+    gtin_valid = None
+    if "01" in ais:
+        gtin_valid = verify_gtin14_mod10(ais["01"])
+        if not gtin_valid:
+            errors.append(f"GTIN-14 '{ais['01']}' failed Modulo-10 check digit verification.")
+    else:
+        errors.append("Missing mandatory AI (01) GTIN-14.")
+
+    expiry_res = None
+    if "17" in ais:
+        expiry_res = parse_gs1_expiry_yymmdd(ais["17"])
+        if not expiry_res["valid"]:
+            errors.append(expiry_res["error"])
+
+    return {
+        "valid": len(errors) == 0,
+        "errors": errors,
+        "ais": ais,
+        "gtin14": ais.get("01"),
+        "gtin_valid": gtin_valid,
+        "expiry_raw": ais.get("17"),
+        "expiry_iso": expiry_res["iso_date"] if expiry_res and expiry_res["valid"] else None,
+        "batch_lot": ais.get("10"),
+        "serial": ais.get("21"),
+    }
 
 
 def compute_audit_chain_hash(prev_hash: str, payload: dict[str, Any], credential_id: str) -> str:
